@@ -1,0 +1,9 @@
+{
+  "name": "ASCEND — Personal Performance System",
+  "short_name": "ASCEND",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101012",
+  "theme_color": "#101012",
+  "description": "Ton tableau de bord personnel : basket, école, habitudes et objectifs."
+}

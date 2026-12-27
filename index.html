@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101012">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ASCEND">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>ASCEND — Personal Performance</title>
+<style>
+:root{color-scheme:dark;--bg:#101012;--panel:#202024;--panel2:#292326;--orange:#ff874c;--muted:#a5a1a1;--line:#393539}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f5f4;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:760px;margin:auto;padding:18px 15px 40px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.brand{font-size:29px;font-weight:900;letter-spacing:1px}.sub{color:var(--orange);font-size:10px;letter-spacing:1.5px;font-weight:700}.tag{border:1px solid #75452f;color:var(--orange);padding:7px 10px;border-radius:20px;font-size:11px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:15px 0}.nav{border:0;background:#252529;color:#bbb;padding:11px 3px;border-radius:12px;font-weight:700}.nav.active{background:#63371f;color:#fff}
+h1{font-size:25px;margin:7px 0 3px}h2{font-size:16px;margin:0 0 13px}.muted{color:var(--muted);font-size:12px}.card{background:var(--panel);border:1px solid #29292e;border-radius:17px;padding:15px;margin:11px 0}.hero{background:linear-gradient(130deg,#35231c,#211b1a);border:1px solid #563725}.big{font-size:34px;font-weight:850;color:var(--orange)}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#252529;border-radius:14px;padding:13px}.stat strong{font-size:25px;display:block;margin:7px 0}.progress{height:8px;background:#4a3b35;border-radius:9px;overflow:hidden;margin:10px 0}.progress span{height:100%;display:block;background:var(--orange);border-radius:9px}
+label.check{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #343438}input[type=checkbox]{accent-color:var(--orange);width:19px;height:19px}input,textarea,select{width:100%;background:#151518;border:1px solid #444047;border-radius:10px;padding:11px;color:#fff;font:inherit;margin-top:6px}textarea{min-height:80px;resize:vertical}.btn{background:var(--orange);color:#21150f;border:0;border-radius:10px;padding:11px 14px;font-weight:800;font-size:14px}.btn.secondary{background:#39363a;color:#fff}.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.btnrow button{flex:1}.hidden{display:none!important}.item{padding:10px 0;border-bottom:1px solid #37343a}.day{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #37343a}.pill{font-size:11px;color:var(--orange);background:#39271e;border-radius:20px;padding:5px 8px}.footer{text-align:center;color:#777;font-size:10px;letter-spacing:1px;margin:25px 0 5px}
+</style>
+</head>
+<body><main>
+<header class="top"><div><div class="brand">ASCEND.</div><div class="sub">PERFORMANCE • DISCIPLINE • PROGRESS</div></div><div class="tag">2027 EDITION</div></header>
+<nav>
+<button class="nav active" data-tab="today">Aujourd'hui</button><button class="nav" data-tab="week">Planning</button><button class="nav" data-tab="stats">Stats</button><button class="nav" data-tab="goals">Objectifs</button>
+</nav>
+<section id="today">
+<div class="card hero"><div class="muted" id="todayDate"></div><div class="row"><div><h1>BUILD YOURSELF.</h1><div class="muted">Chaque jour compte.</div></div><div class="big" id="dailyPct">0%</div></div><div class="progress"><span id="dailyBar" style="width:0%"></span></div><div class="muted" id="dailyCount">0 habitude sur 7 terminée</div></div>
+<div class="grid">
+<div class="stat"><div class="muted">HYDRATATION</div><strong><span id="waterNum">0</span><small class="muted"> / 8 verres</small></strong><div class="btnrow"><button class="btn secondary" id="waterMinus">−</button><button class="btn" id="waterPlus">+</button></div></div>
+<div class="stat"><div class="muted">SOMMEIL</div><strong><span id="sleepNum">8</span><small class="muted"> heures</small></strong><input id="sleep" type="number" min="0" max="24" step=".5" aria-label="Heures de sommeil"></div>
+</div>
+<div class="card"><h2>DAILY HABITS</h2><div id="habits"></div></div>
+<div class="card"><h2>SCHOOL TRACKER</h2><div id="school"></div></div>
+<div class="card"><h2>DAILY JOURNAL</h2><textarea id="journal" placeholder="Ce que j'ai réussi aujourd'hui, mes idées, ce que je peux améliorer…"></textarea></div>
+</section>
+<section id="week" class="hidden">
+<div class="card hero"><h1>WEEKLY PLANNER</h1><div class="muted">Organise ta semaine et garde une trace de tes rendez-vous.</div></div>
+<div class="card"><h2>MES 7 JOURS</h2><div id="weekDays"></div><div class="muted" id="weekCount"></div></div>
+<div class="card"><h2>AJOUTER UN ÉVÉNEMENT</h2><select id="eventDay"><option>Lundi</option><option>Mardi</option><option>Mercredi</option><option>Jeudi</option><option>Vendredi</option><option>Samedi</option><option>Dimanche</option></select><input id="eventText" placeholder="Ex. entraînement à 18 h 30"><button class="btn" id="addEvent" style="width:100%;margin-top:9px">Ajouter au planning</button><div id="events"></div></div>
+</section>
+<section id="stats" class="hidden">
+<div class="card hero"><h1>PERFORMANCE CENTER</h1><div class="muted">Tes statistiques basket et ton historique.</div></div>
+<div class="grid"><div class="stat"><div class="muted">TIRS ENREGISTRÉS</div><strong id="shotsNum">0</strong><div class="muted">Objectif indicatif : 500</div></div><div class="stat"><div class="muted">SÉANCES</div><strong id="sessionsNum">0</strong><div class="muted">Enregistrées</div></div></div>
+<div class="card"><h2>BASKET TRACKER</h2><div class="progress"><span id="shotsBar" style="width:0%"></span></div><div class="btnrow"><button class="btn secondary" id="shotsMinus">−10 tirs</button><button class="btn" id="shotsPlus">+10 tirs</button></div><hr style="border-color:var(--line);margin:16px 0"><h2>ENREGISTRER UNE SÉANCE</h2><select id="training"><option>Tirs et technique individuelle</option><option>Dribbles</option><option>Vitesse et déplacements</option><option>Mobilité et récupération</option><option>Entraînement collectif</option></select><input id="trainingNote" placeholder="Notes (facultatif)"><button class="btn" id="saveTraining" style="width:100%;margin-top:9px">Enregistrer la séance</button></div>
+<div class="card"><h2>HISTORIQUE QUOTIDIEN</h2><div id="history" class="muted">Ton historique apparaîtra ici.</div></div>
+</section>
+<section id="goals" class="hidden">
+<div class="card hero"><h1>YOUR 2027 VISION</h1><div class="muted">Construis ta progression, à ton rythme.</div></div>
+<div class="card"><h2>MON OBJECTIF PRINCIPAL</h2><textarea id="mainGoal">Devenir un joueur de basket plus complet</textarea></div>
+<div class="card"><h2>MES OBJECTIFS</h2><div id="goalList"></div></div>
+<div class="card"><h2>MY RULES</h2><div class="item">01 — Être régulier.</div><div class="item">02 — Travailler avec sérieux.</div><div class="item">03 — Respecter la récupération.</div><div class="item">04 — Ne pas négliger les études.</div><div class="item">05 — Apprendre de ses erreurs.</div></div>
+</section>
+<div class="footer">ASCEND • YOUR PERSONAL PERFORMANCE SYSTEM</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const todayKey=()=>new Date().toLocaleDateString('sv-SE');
+const defaultState=()=>({days:{},weekChecks:{},events:[],shots:0,sessions:[],mainGoal:"Devenir un joueur de basket plus complet",goals:[false,false,false,false,false]});
+let state;
+try{state=JSON.parse(localStorage.getItem('ascend-v1'))||defaultState()}catch(e){state=defaultState()}
+function save(){localStorage.setItem('ascend-v1',JSON.stringify(state))}
+function dayData(){const k=todayKey();if(!state.days[k])state.days[k]={habits:Array(7).fill(false),school:Array(3).fill(false),water:0,sleep:8,journal:""};return state.days[k]}
+const habitNames=["Routine du matin","Mobilité et étirements","Basket / activité physique","Devoirs terminés","Lecture","Préparer demain","Routine du soir"];
+const schoolNames=["Devoirs terminés","Révisions effectuées","Sac préparé"];
+const goalNames=["Améliorer ma technique de basket","Progresser en vitesse et mobilité","Être régulier dans mes études","Améliorer mon organisation","Prendre soin de ma récupération"];
+function renderToday(){let d=dayData(),n=d.habits.filter(Boolean).length,p=Math.round(n/7*100);$('todayDate').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('dailyPct').textContent=p+'%';$('dailyBar').style.width=p+'%';$('dailyCount').textContent=n+' habitude(s) sur 7 terminée(s)';$('waterNum').textContent=d.water;$('sleep').value=d.sleep;$('sleepNum').textContent=d.sleep;$('journal').value=d.journal;$('habits').innerHTML=habitNames.map((x,i)=>`<label class="check"><input type="checkbox" data-habit="${i}" ${d.habits[i]?'checked':''}>${x}</label>`).join('');$('school').innerHTML=schoolNames.map((x,i)=>`<label class="check"><input type="checkbox" data-school="${i}" ${d.school[i]?'checked':''}>${x}</label>`).join('')}
+function renderWeek(){const names=["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"];$('weekDays').innerHTML=names.map((x,i)=>`<div class="day"><span>${x}</span><label><input type="checkbox" data-week="${i}" ${state.weekChecks[i]?'checked':''}> Organisée</label></div>`).join('');$('weekCount').textContent=Object.values(state.weekChecks).filter(Boolean).length+' / 7 jours organisés';$('events').innerHTML=state.events.map((e,i)=>`<div class="item row"><div><b>${e.day}</b><div class="muted">${escapeHtml(e.text)}</div></div><button class="btn secondary" data-del-event="${i}">Supprimer</button></div>`).join('')}
+function renderStats(){$('shotsNum').textContent=state.shots;$('shotsBar').style.width=Math.min(100,state.shots/5)+'%';$('sessionsNum').textContent=state.sessions.length;$('history').innerHTML=Object.entries(state.days).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,14).map(([k,d])=>`<div class="item"><b>${k}</b><div>${d.habits.filter(Boolean).length}/7 habitudes • ${d.water}/8 verres</div></div>`).join('')||'Ton historique apparaîtra ici.'}
+function renderGoals(){$('mainGoal').value=state.mainGoal;$('goalList').innerHTML=goalNames.map((x,i)=>`<label class="check"><input type="checkbox" data-goal="${i}" ${state.goals[i]?'checked':''}>${x}</label>`).join('')}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){renderToday();renderWeek();renderStats();renderGoals()}
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x===b));['today','week','stats','goals'].forEach(x=>$(x).classList.toggle('hidden',x!==b.dataset.tab));}));
+document.addEventListener('change',e=>{let d=dayData();if(e.target.dataset.habit!==undefined)d.habits[+e.target.dataset.habit]=e.target.checked;if(e.target.dataset.school!==undefined)d.school[+e.target.dataset.school]=e.target.checked;if(e.target.dataset.week!==undefined)state.weekChecks[+e.target.dataset.week]=e.target.checked;if(e.target.dataset.goal!==undefined)state.goals[+e.target.dataset.goal]=e.target.checked;save();render()});
+$('waterPlus').onclick=()=>{let d=dayData();d.water=Math.min(8,d.water+1);save();render()};$('waterMinus').onclick=()=>{let d=dayData();d.water=Math.max(0,d.water-1);save();render()};
+$('sleep').onchange=e=>{dayData().sleep=Math.max(0,Math.min(24,+e.target.value||0));save();render()};$('journal').oninput=e=>{dayData().journal=e.target.value;save()};
+$('addEvent').onclick=()=>{let t=$('eventText').value.trim();if(!t)return;state.events.push({day:$('eventDay').value,text:t});$('eventText').value='';save();render()};
+document.addEventListener('click',e=>{if(e.target.dataset.delEvent!==undefined){state.events.splice(+e.target.dataset.delEvent,1);save();render()}});
+$('shotsPlus').onclick=()=>{state.shots+=10;save();render()};$('shotsMinus').onclick=()=>{state.shots=Math.max(0,state.shots-10);save();render()};
+$('saveTraining').onclick=()=>{state.sessions.push({date:todayKey(),type:$('training').value,note:$('trainingNote').value.trim()});$('trainingNote').value='';save();render();alert('Séance enregistrée !')};
+$('mainGoal').oninput=e=>{state.mainGoal=e.target.value;save()};
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();
+</script>
+</body></html>
